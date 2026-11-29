@@ -1,6 +1,6 @@
 ---
 name: cratis-chronicle-hosting
-description: Use when deploying the Chronicle kernel, preparing production topology or diagnosing kernel startup, certificates and clustering. Not for application client wiring, Orleans grain implementation or live-store mutation.
+description: Use when deploying the Chronicle kernel, running a production readiness or go-live checklist, preparing topology, backup and restore, upgrades, or diagnosing startup, certificates and clustering. Not for application client wiring, Orleans grain implementation or live-store mutation.
 license: MIT
 ---
 <!-- cratis-ai-managed: skills/cratis-chronicle-hosting/SKILL.md -->
@@ -47,7 +47,7 @@ operator/kernel surface, not an application-profile layout rule.
 - MongoDB **must be a replica set**, including single-node development: appends
   use transactions. The current Compose/Aspire default is MongoDB 8.2. Publish
   development database ports on loopback only; a host application needing MongoDB
-  must be able to reach port 27017. Do not expose unauthenticated MongoDB.
+  must be able to reach port 27017. Do not expose unauthenticated MongoDB (universal rule: [`operational-safety.md`](../../rules/operational-safety.md)).
 
 Read [storage resolution](references/storage-resolution.md) when choosing
 per-namespace destinations, schema/runtime identities, Azure authentication,
@@ -74,7 +74,7 @@ and still requires a certificate on first use. Development falls back to
 ephemeral OAuth keys. Supply passwords from the approved secret mechanism,
 never commit them. Every cluster node needs the same certificate ring.
 
-The .NET client uses known development credentials when ClientCredentials has
+The .NET client uses known development credentials (never in production: [`secrets.md`](../../rules/secrets.md)) when ClientCredentials has
 both username and password absent (`ChronicleClient.cs`,
 `Connections/ServiceCollectionExtensions.cs`). The development
 kernel creates the application **directly in persistent storage**
@@ -157,6 +157,8 @@ independent retries, managed identity and **real-delivery** quarantine probes.
 Ordinary observer quarantine guidance does not imply webhooks stay silent.
 
 ## Verify
+
+Read [production checklist](references/production-checklist.md) when preparing, reviewing or auditing a Chronicle go-live, backup and restore drill or upgrade.
 
 - The build/image and intended environment agree; no default development
   application remains in reused production storage.
