@@ -1,3 +1,5 @@
+First, read the shared rules at `.cratis/ai/rules/general.md` from the repository root.
+
 # Montage — Project-Specific Instructions
 
 The canonical project context for this repository: what is true only here. When this file conflicts with shared profile guidance, this file wins for this repo.
